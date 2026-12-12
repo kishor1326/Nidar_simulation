@@ -1,0 +1,3734 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="nidar_airmouse_maze">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.80665</gravity>
+    <magnetic_field>5.5645e-06 2.28758e-05 -4.23884e-05</magnetic_field>
+    <atmosphere type="adiabatic" />
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+    <scene>
+      <ambient>0.5 0.5 0.5 1.0</ambient>
+      <background>0.75 0.82 0.90 1.0</background>
+      <shadows>true</shadows>
+      <grid>false</grid>
+    </scene>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.9</direction>
+    </light>
+    <model name="arena_floor">
+      <static>true</static>
+      <pose>0.000000 0.000000 -0.050000 0.000000 0.000000 0.000000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>15.000000 15.000000 0.100000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 15.000000 0.100000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.250000 0.270000 0.300000 1.000000</ambient>
+            <diffuse>0.300000 0.320000 0.350000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_walls">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Wall_001">
+        <pose>0.000000 7.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>15.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_002">
+        <pose>-6.000000 6.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_003">
+        <pose>-1.500000 6.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_004">
+        <pose>-2.500000 5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>4.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>4.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_005">
+        <pose>2.000000 5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_006">
+        <pose>5.000000 5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_007">
+        <pose>-5.000000 4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_008">
+        <pose>-1.000000 4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_009">
+        <pose>3.500000 4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_010">
+        <pose>-6.500000 3.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_011">
+        <pose>-2.000000 3.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_012">
+        <pose>2.000000 3.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>5.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>5.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_013">
+        <pose>-5.500000 2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_014">
+        <pose>-3.000000 2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_015">
+        <pose>0.000000 2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_016">
+        <pose>-2.500000 1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_017">
+        <pose>1.000000 1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_018">
+        <pose>3.000000 1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_019">
+        <pose>6.500000 1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_020">
+        <pose>-4.000000 0.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_021">
+        <pose>2.000000 0.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_022">
+        <pose>5.000000 0.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_023">
+        <pose>-4.500000 -0.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_024">
+        <pose>-1.000000 -0.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_025">
+        <pose>3.500000 -0.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_026">
+        <pose>6.000000 -0.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_027">
+        <pose>-6.500000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_028">
+        <pose>-2.000000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_029">
+        <pose>0.500000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_030">
+        <pose>3.000000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_031">
+        <pose>7.000000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_032">
+        <pose>-5.500000 -2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_033">
+        <pose>-1.000000 -2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_034">
+        <pose>2.500000 -2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_035">
+        <pose>6.000000 -2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_036">
+        <pose>-4.000000 -3.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>5.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>5.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_037">
+        <pose>1.000000 -3.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_038">
+        <pose>5.000000 -3.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_039">
+        <pose>-0.500000 -4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_040">
+        <pose>6.000000 -4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_041">
+        <pose>-7.000000 -5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_042">
+        <pose>-3.000000 -5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>3.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>3.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_043">
+        <pose>1.000000 -5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_044">
+        <pose>-6.000000 -6.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_045">
+        <pose>-2.500000 -6.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_046">
+        <pose>1.500000 -6.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>4.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>4.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_047">
+        <pose>0.500000 -7.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>14.000000 0.020000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>14.000000 0.001000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_048">
+        <pose>-7.500000 0.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 15.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 15.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_049">
+        <pose>-6.500000 5.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_050">
+        <pose>-6.500000 2.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_051">
+        <pose>-6.500000 0.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_052">
+        <pose>-6.500000 -4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_053">
+        <pose>-6.500000 -7.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_054">
+        <pose>-5.500000 6.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_055">
+        <pose>-5.500000 0.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_056">
+        <pose>-5.500000 -5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_057">
+        <pose>-4.500000 7.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_058">
+        <pose>-4.500000 3.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_059">
+        <pose>-4.500000 1.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_060">
+        <pose>-4.500000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_061">
+        <pose>-4.500000 -6.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_062">
+        <pose>-3.500000 4.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_063">
+        <pose>-3.500000 -2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 4.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 4.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_064">
+        <pose>-2.500000 4.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 3.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 3.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_065">
+        <pose>-2.500000 -1.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 3.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 3.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_066">
+        <pose>-2.500000 -5.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_067">
+        <pose>-1.500000 2.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 3.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 3.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_068">
+        <pose>-1.500000 -1.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_069">
+        <pose>-1.500000 -3.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_070">
+        <pose>-1.500000 -7.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_071">
+        <pose>-0.500000 4.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_072">
+        <pose>-0.500000 1.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_073">
+        <pose>-0.500000 -2.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_074">
+        <pose>0.500000 5.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_075">
+        <pose>0.500000 -3.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_076">
+        <pose>1.500000 6.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_077">
+        <pose>1.500000 2.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_078">
+        <pose>1.500000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_079">
+        <pose>1.500000 -4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_080">
+        <pose>2.500000 6.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_081">
+        <pose>2.500000 2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_082">
+        <pose>2.500000 0.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_083">
+        <pose>2.500000 -4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_084">
+        <pose>3.500000 5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_085">
+        <pose>3.500000 2.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_086">
+        <pose>3.500000 -3.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 4.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 4.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_087">
+        <pose>4.500000 6.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_088">
+        <pose>4.500000 2.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_089">
+        <pose>4.500000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_090">
+        <pose>4.500000 -6.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_091">
+        <pose>5.500000 6.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_092">
+        <pose>5.500000 1.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_093">
+        <pose>5.500000 -1.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_094">
+        <pose>5.500000 -6.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 3.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 3.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_095">
+        <pose>6.500000 4.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 4.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 4.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_096">
+        <pose>6.500000 0.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_097">
+        <pose>6.500000 -3.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 1.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_098">
+        <pose>6.500000 -5.500000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 2.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Wall_099">
+        <pose>7.500000 0.000000 1.219200 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.020000 15.000000 2.438400</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.001000 15.000000 2.438400</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.820000 0.820000 0.850000 1.000000</ambient>
+            <diffuse>0.850000 0.850000 0.880000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="safety_net">
+      <static>true</static>
+      <pose>0.000000 0.000000 2.440900 0.000000 0.000000 0.000000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>15.000000 15.000000 0.005000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 15.000000 0.005000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.100000 0.600000 0.800000 0.220000</ambient>
+            <diffuse>0.100000 0.600000 0.800000 0.220000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="launch_base">
+      <static>true</static>
+      <pose>-7.000000 -7.950000 -0.050000 0.000000 0.000000 0.000000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.100000 0.900000 0.100000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.100000 0.900000 0.100000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.200000 0.200000 1.000000</ambient>
+            <diffuse>0.250000 0.250000 0.250000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="launch_pad">
+      <static>true</static>
+      <pose>-7.000000 -7.950000 0.005000 0.000000 0.000000 0.000000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.609600 0.609600 0.010000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.609600 0.609600 0.010000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.100000 0.650000 0.200000 1.000000</ambient>
+            <diffuse>0.120000 0.750000 0.250000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="gcs_base">
+      <static>true</static>
+      <pose>-6.600000 -9.050000 -0.025000 0.000000 0.000000 0.000000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.200000 0.600000 0.050000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.200000 0.600000 0.050000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.250000 0.250000 0.300000 1.000000</ambient>
+            <diffuse>0.300000 0.300000 0.350000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="room_markers">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Room_01_Marker">
+        <pose>-4.500000 -4.500000 0.001000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 2.000000 0.002000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.650000 0.150000 0.450000</ambient>
+            <diffuse>0.900000 0.700000 0.200000 0.450000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Room_02_Marker">
+        <pose>-0.500000 -5.500000 0.001000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 2.000000 0.002000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.650000 0.150000 0.450000</ambient>
+            <diffuse>0.900000 0.700000 0.200000 0.450000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Room_03_Marker">
+        <pose>4.500000 -4.500000 0.001000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 2.000000 0.002000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.650000 0.150000 0.450000</ambient>
+            <diffuse>0.900000 0.700000 0.200000 0.450000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Room_04_Marker">
+        <pose>-5.500000 1.500000 0.001000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 2.000000 0.002000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.650000 0.150000 0.450000</ambient>
+            <diffuse>0.900000 0.700000 0.200000 0.450000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Room_05_Marker">
+        <pose>0.500000 0.500000 0.001000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 2.000000 0.002000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.650000 0.150000 0.450000</ambient>
+            <diffuse>0.900000 0.700000 0.200000 0.450000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Room_06_Marker">
+        <pose>5.500000 2.500000 0.001000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.000000 2.000000 0.002000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.650000 0.150000 0.450000</ambient>
+            <diffuse>0.900000 0.700000 0.200000 0.450000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="reference_grid">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Grid_X_00">
+        <pose>-7.498000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_00">
+        <pose>0.000000 7.498000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_01">
+        <pose>-6.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_01">
+        <pose>0.000000 6.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_02">
+        <pose>-5.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_02">
+        <pose>0.000000 5.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_03">
+        <pose>-4.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_03">
+        <pose>0.000000 4.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_04">
+        <pose>-3.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_04">
+        <pose>0.000000 3.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_05">
+        <pose>-2.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_05">
+        <pose>0.000000 2.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_06">
+        <pose>-1.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_06">
+        <pose>0.000000 1.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_07">
+        <pose>-0.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_07">
+        <pose>0.000000 0.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_08">
+        <pose>0.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_08">
+        <pose>0.000000 -0.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_09">
+        <pose>1.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_09">
+        <pose>0.000000 -1.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_10">
+        <pose>2.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_10">
+        <pose>0.000000 -2.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_11">
+        <pose>3.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_11">
+        <pose>0.000000 -3.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_12">
+        <pose>4.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_12">
+        <pose>0.000000 -4.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_13">
+        <pose>5.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_13">
+        <pose>0.000000 -5.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_14">
+        <pose>6.500000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_14">
+        <pose>0.000000 -6.500000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_X_15">
+        <pose>7.498000 0.000000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.004000 15.000000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Grid_Y_15">
+        <pose>0.000000 -7.498000 0.003000 0.000000 0.000000 0.000000</pose>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>15.000000 0.004000 0.001000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.550000 0.550000 0.550000 0.600000</ambient>
+            <diffuse>0.600000 0.600000 0.600000 0.600000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="v8p_survivor_01">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Survivor_01_Torso">
+        <pose>-4.977600 -4.297800 1.100000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.250000 0.150000 1.000000</ambient>
+            <diffuse>0.900000 0.280000 0.180000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_01_Head">
+        <pose>-4.977600 -4.297800 1.550000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.900000 0.720000 0.580000 1.000000</ambient>
+            <diffuse>0.920000 0.740000 0.600000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_01_LegL">
+        <pose>-5.077600 -4.297800 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_01_LegR">
+        <pose>-4.877600 -4.297800 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_01_ArmL">
+        <pose>-5.227600 -4.297800 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_01_ArmR">
+        <pose>-4.727600 -4.297800 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="v8p_survivor_02">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Survivor_02_Torso">
+        <pose>0.000000 -6.084300 1.100000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.250000 0.150000 1.000000</ambient>
+            <diffuse>0.900000 0.280000 0.180000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_02_Head">
+        <pose>0.000000 -6.084300 1.550000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.900000 0.720000 0.580000 1.000000</ambient>
+            <diffuse>0.920000 0.740000 0.600000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_02_LegL">
+        <pose>-0.100000 -6.084300 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_02_LegR">
+        <pose>0.100000 -6.084300 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_02_ArmL">
+        <pose>-0.250000 -6.084300 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_02_ArmR">
+        <pose>0.250000 -6.084300 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="v8p_survivor_03">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Survivor_03_Torso">
+        <pose>3.901300 -5.005600 1.100000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.250000 0.150000 1.000000</ambient>
+            <diffuse>0.900000 0.280000 0.180000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_03_Head">
+        <pose>3.901300 -5.005600 1.550000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.900000 0.720000 0.580000 1.000000</ambient>
+            <diffuse>0.920000 0.740000 0.600000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_03_LegL">
+        <pose>3.801300 -5.005600 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_03_LegR">
+        <pose>4.001300 -5.005600 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_03_ArmL">
+        <pose>3.651300 -5.005600 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_03_ArmR">
+        <pose>4.151300 -5.005600 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="v8p_survivor_04">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Survivor_04_Torso">
+        <pose>-4.977600 2.005600 1.100000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.250000 0.150000 1.000000</ambient>
+            <diffuse>0.900000 0.280000 0.180000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_04_Head">
+        <pose>-4.977600 2.005600 1.550000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.900000 0.720000 0.580000 1.000000</ambient>
+            <diffuse>0.920000 0.740000 0.600000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_04_LegL">
+        <pose>-5.077600 2.005600 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_04_LegR">
+        <pose>-4.877600 2.005600 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_04_ArmL">
+        <pose>-5.227600 2.005600 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_04_ArmR">
+        <pose>-4.727600 2.005600 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="v8p_survivor_05">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Survivor_05_Torso">
+        <pose>0.100900 0.792100 1.100000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.250000 0.150000 1.000000</ambient>
+            <diffuse>0.900000 0.280000 0.180000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_05_Head">
+        <pose>0.100900 0.792100 1.550000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.900000 0.720000 0.580000 1.000000</ambient>
+            <diffuse>0.920000 0.740000 0.600000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_05_LegL">
+        <pose>0.000900 0.792100 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_05_LegR">
+        <pose>0.200900 0.792100 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_05_ArmL">
+        <pose>-0.149100 0.792100 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_05_ArmR">
+        <pose>0.350900 0.792100 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="v8p_survivor_06">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="V8P_Survivor_06_Torso">
+        <pose>5.818400 2.106700 1.100000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.380000 0.250000 0.650000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.850000 0.250000 0.150000 1.000000</ambient>
+            <diffuse>0.900000 0.280000 0.180000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_06_Head">
+        <pose>5.818400 2.106700 1.550000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.220000 0.220000 0.250000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.900000 0.720000 0.580000 1.000000</ambient>
+            <diffuse>0.920000 0.740000 0.600000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_06_LegL">
+        <pose>5.718400 2.106700 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_06_LegR">
+        <pose>5.918400 2.106700 0.400000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.150000 0.180000 0.800000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_06_ArmL">
+        <pose>5.568400 2.106700 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+      <link name="V8P_Survivor_06_ArmR">
+        <pose>6.068400 2.106700 1.050000 0.000000 0.000000 0.000000</pose>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.120000 0.150000 0.550000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.200000 0.350000 0.650000 1.000000</ambient>
+            <diffuse>0.220000 0.380000 0.700000 1.000000</diffuse>
+            <specular>0.100000 0.100000 0.100000 1.000000</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
